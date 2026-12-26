@@ -1,0 +1,267 @@
+.shell {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+}
+
+.brandPanel {
+  --brand-mark-size: 52px;
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto 1fr auto;
+  gap: clamp(42px, 15vh, 132px);
+  background: var(--color-text);
+  color: var(--color-background);
+  padding: clamp(30px, 8vh, 74px) clamp(32px, 5.5vw, 80px) clamp(30px, 6vh, 56px);
+}
+
+.brandMessage > p {
+  margin: 0;
+  line-height: 1.5;
+  font-size: 1.125rem;
+}
+
+.brandMessage .team {
+  margin-block-end: 16px;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.1vw, 2.75rem);
+  line-height: 1.12;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.brandFooter {
+  margin: 0;
+  align-self: end;
+  font-size: 0.875rem;
+}
+
+.main {
+  display: grid;
+  min-inline-size: 0;
+  align-items: center;
+  justify-items: center;
+  padding: 36px 24px;
+}
+
+.panel {
+  inline-size: 100%;
+  max-inline-size: 472px;
+  min-block-size: 660px;
+  padding: 52px clamp(28px, 3.5vw, 50px);
+  border: 1px solid var(--color-text);
+  border-radius: 20px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.1rem, 4vw, 2.5rem);
+  line-height: 1.08;
+  color: var(--color-primary);
+}
+
+.intro {
+  margin: 5px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.form {
+  display: grid;
+  gap: 25px;
+  margin-block-start: 38px;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+  min-inline-size: 0;
+}
+
+.field label {
+  line-height: 1.25;
+}
+
+.input {
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 54px;
+  border: 1.5px solid var(--color-text);
+  border-radius: 9px;
+  background: var(--color-surface);
+  padding: 12px 15px;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 1;
+}
+
+.passwordControl {
+  position: relative;
+}
+
+.passwordControl .input {
+  padding-inline-end: 56px;
+}
+
+.passwordToggle {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-end: 4px;
+  display: grid;
+  place-items: center;
+  inline-size: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--color-focus);
+  cursor: pointer;
+}
+
+.recovery {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  margin-block-start: -18px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-underline-offset: 3px;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  min-block-size: 54px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font: inherit;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: #303030;
+}
+
+.panel :is(a, button, input):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.error {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid #B45246;
+  border-radius: 8px;
+  background: #FFF4F2;
+  color: #8E2920;
+  line-height: 1.45;
+}
+
+.note {
+  margin-block-start: 32px;
+  border-block-start: 1px solid var(--color-focus);
+  padding-block-start: 14px;
+  color: var(--color-text-secondary-on-background);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.note p {
+  margin: 0;
+}
+
+.note p + p {
+  margin-block-start: 4px;
+}
+
+@media (max-width: 1100px) {
+  .teamBreak {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+  }
+
+  .brandPanel {
+    --brand-mark-size: 42px;
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 516px;
+    margin-inline: auto;
+    padding: clamp(26px, 6vh, 54px) 22px 0;
+    background: transparent;
+    color: var(--color-text);
+  }
+
+  .brandMessage,
+  .brandFooter {
+    display: none;
+  }
+
+  .main {
+    padding: 42px 22px 32px;
+  }
+
+  .panel {
+    min-block-size: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .intro {
+    max-inline-size: 31ch;
+  }
+
+  .form {
+    gap: 24px;
+  }
+
+  .field label {
+    font-size: 0.875rem;
+  }
+
+  .recovery {
+    margin-block-start: -8px;
+  }
+
+  .note p + p {
+    max-inline-size: 34ch;
+    margin-inline: auto;
+  }
+}
+
+.button:disabled {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+/* The welcome page has fewer controls than the authentication forms. */
+.compactPanel { min-block-size: 0; }

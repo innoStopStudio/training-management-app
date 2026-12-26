@@ -1,0 +1,394 @@
+.shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: min(100%, 47rem);
+  margin-inline: auto;
+  padding: 0 clamp(1rem, 5vw, 2rem) calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+.shellHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 1.125rem 1.5rem;
+}
+
+.brandLink {
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.accountMenu {
+  flex: none;
+  position: relative;
+}
+
+.accountMenu summary {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-text);
+  border-radius: 9px;
+  background: var(--color-surface);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accountMenu summary::-webkit-details-marker {
+  display: none;
+}
+
+.accountPanel {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: calc(100% + 0.5rem);
+  inset-inline-end: 0;
+  width: 11rem;
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 8px 20px #1e1e1e17;
+}
+
+.accountPanel button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.shellBody,
+.content,
+.history {
+  min-width: 0;
+}
+
+.shellNav {
+  position: fixed;
+  z-index: 2;
+  inset-block-end: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+  inset-inline: 0.5rem;
+  width: min(calc(100% - 1rem), 43rem);
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.3125rem;
+  border: 1px solid #a8a9b2;
+  border-radius: 16px;
+  background: var(--color-background);
+}
+
+.shellNav a {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 55px;
+  min-width: 0;
+  gap: 0.4rem;
+  padding: 0.35rem 0.18rem;
+  border-radius: 10px;
+  color: inherit;
+  font-size: 0.85rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.shellNav a[aria-current],
+.shellNav a:hover {
+  background: var(--color-surface);
+}
+
+.navDot {
+  width: 0.52rem;
+  height: 0.52rem;
+  border-radius: 50%;
+  background: var(--color-text);
+}
+
+.shell :is(a, button, input, select, summary):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.pageHeader {
+  margin-block-end: 1.25rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.42rem;
+  color: var(--color-text-secondary-on-background);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.title,
+.sectionTitle,
+.cardTitle {
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+  font-family: var(--font-heading);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2rem, 8vw, 2.7rem);
+  line-height: 1.13;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.55rem, 5.5vw, 1.95rem);
+  line-height: 1.15;
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: 1.325rem;
+  line-height: 1.25;
+}
+
+.intro,
+.muted {
+  margin: 0.4rem 0 0;
+  color: var(--color-text-secondary-on-background);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.stack,
+.days {
+  display: grid;
+  gap: 1rem;
+}
+
+.anchor {
+  scroll-margin-block-start: 1rem;
+}
+
+.card,
+.notice {
+  min-width: 0;
+  padding: clamp(0.9rem, 4vw, 1.25rem);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+
+.notice[data-tone="warning"] {
+  border-color: #a97022;
+  background: #fff7e4;
+}
+
+.notice[data-tone="good"] {
+  border-color: #557967;
+  background: #ecf5ee;
+}
+
+.notice[data-tone="critical"] {
+  border-color: #a75652;
+  background: #fbebea;
+}
+
+.notice p {
+  margin: 0.5rem 0 0;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block-start: 1rem;
+}
+
+.button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 0.675rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.button[data-primary="true"] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-surface);
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--color-focus);
+  text-decoration: none;
+}
+
+.button:disabled {
+  border-color: #b9bfc5;
+  background: #e8e9eb;
+  color: #475467;
+  cursor: not-allowed;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-block-end: 0.5rem;
+  color: var(--color-text);
+  text-underline-offset: 3px;
+}
+
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block: 0.7rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-size: 0.875rem;
+}
+
+.badge[data-tone="good"] {
+  border-color: #557967;
+  background: #ecf5ee;
+}
+
+.exerciseList {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.85rem 0;
+  padding-inline-start: 1.4rem;
+  line-height: 1.4;
+}
+
+.dayCard form {
+  margin-block-start: 1rem;
+}
+
+.feedback {
+  width: min(calc(100% - 2rem), 43rem);
+  margin: 1.5rem auto;
+  line-height: 1.5;
+}
+
+/* El historial comparte componentes con otros roles. Estilos solo dentro de la vista alumna. */
+.history > :global(main) {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-wrap: anywhere;
+}
+
+.history :global(h1),
+.history :global(h2),
+.history :global(h3) {
+  font-family: var(--font-heading);
+  overflow-wrap: anywhere;
+}
+
+.history :global(h1) {
+  margin: 0.65rem 0 1rem;
+  font-size: clamp(1.95rem, 7.5vw, 2.55rem);
+  line-height: 1.15;
+}
+
+.history :global(a) {
+  text-underline-offset: 3px;
+}
+
+.history :global(select),
+.history :global(input),
+.history :global(button) {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 0.45rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+@media (max-width: 36rem) {
+  .actions > *,
+  .dayCard button {
+    width: 100%;
+  }
+
+  .history :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
+
+/* Navegación y enlaces de la alumna: sin subrayados, con estados visibles. */
+.shell a { text-decoration: none; transition: background-color .15s, border-color .15s; }
+.shell a:hover:not(.brandLink) { background-color: #e1e4e9; }
+.shell a:active:not(.brandLink) { background-color: #cdd7e4; }
+.history :global(a) { text-decoration: none; }
+.history :global(a:hover) { background-color: #e1e4e9; }
+.history :global(a:active) { background-color: #cdd7e4; }
+.routineName { font-size: 1.15rem; font-weight: 700; margin: .3rem 0; line-height: 1.5; }
+.statusPill {
+  display: inline-flex;
+  border: 1px solid #b9c4cb;
+  background: #edf0f2;
+  color: #41505a;
+  border-radius: 99px;
+  padding: .25rem .75rem;
+  font-size: .87rem;
+  font-weight: 700;
+}
+.statusPill[data-tone="good"] { background: #e4f4e9; color: #23553a; border-color: #91bca1; }
+.statusPill[data-tone="warning"] { background: #fff0d7; color: #754409; border-color: #dab77b; }
+
+.routineExercise { margin-block-start: 14px; border-block-start: 1px solid var(--color-border); padding-block-start: 14px; }
+.routineExercise p { line-height: 1.5; }
+
+/* Distinguish the current section without relying on background color alone. */
+.shellNav a[aria-current] {
+  outline: 2px solid var(--color-text);
+  outline-offset: -2px;
+  font-weight: 700;
+}
+.shellNav a:focus-visible { outline-offset: 2px; }
+
+/* Keep white action text legible when hovering or pressing a primary link. */
+.shell a[data-primary="true"]:hover:not(.brandLink) { background: #303030; color: var(--color-surface); }
+.shell a[data-primary="true"]:active:not(.brandLink) { background: var(--color-text); color: var(--color-surface); }
+
+/* Preserve the original blue-gray on white cards. */
+.card :is(.eyebrow, .muted) { color: var(--color-text-secondary); }

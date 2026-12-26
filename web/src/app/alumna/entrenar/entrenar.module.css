@@ -1,0 +1,60 @@
+/* Vista previa de ejercicios para elegir el día según la sala disponible. */
+.dayCard {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.summary form {
+  margin-block-start: 0.9rem;
+}
+
+.preview {
+  min-width: 0;
+  padding-inline-start: 1.25rem;
+  border-inline-start: 1px solid var(--color-border);
+}
+
+.previewTitle {
+  margin: 0 0 0.65rem;
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.exerciseNames {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-start: 1.15rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+@media (max-width: 38rem) {
+  .dayCard {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .preview {
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--color-border);
+    padding: 1rem 0 0;
+  }
+}

@@ -1,0 +1,473 @@
+.dashboard {
+  display: grid;
+  grid-template-columns: 252px minmax(0, 1fr);
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+}
+
+.sidebar {
+  position: sticky;
+  inset-block-start: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-self: start;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow-y: auto;
+  padding: 28px 16px 20px;
+  background: var(--color-text);
+  color: var(--color-background);
+}
+
+.sidebar > :first-child {
+  margin-inline: 6px;
+}
+
+.sideNavigation {
+  display: grid;
+  gap: 8px;
+}
+
+.sideNavigation a {
+  display: flex;
+  align-items: center;
+  min-block-size: 46px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  text-decoration: none;
+}
+
+.sideNavigation a:hover {
+  background: #333333;
+}
+
+.sideNavigation a[aria-current] {
+  border-color: var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.account {
+  margin-block-start: auto;
+  padding: 20px 6px 0;
+  border-block-start: 1px solid #667085;
+}
+
+.accountIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.accountIdentity > div {
+  min-inline-size: 0;
+}
+
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  border: 1px solid #98A2B3;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-family: var(--font-heading);
+}
+
+.accountName,
+.accountRole {
+  margin: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.accountRole {
+  margin-block-start: 4px;
+  color: var(--color-focus);
+  font-size: 0.875rem;
+}
+
+.sidebar .accountRole {
+  color: #BAC2CF;
+}
+
+.logout {
+  margin-block-start: 12px;
+}
+
+.logout :is(button, input[type="submit"]) {
+  display: block;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: 8px 12px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.logout :is(button, input[type="submit"]):hover {
+  text-decoration: underline;
+}
+
+.main {
+  min-inline-size: 0;
+  max-inline-size: 1320px;
+  padding: 66px clamp(32px, 3.35vw, 48px) 44px;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.intro {
+  margin: 5px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.quickAccess {
+  margin-block-start: 34px;
+}
+
+.sectionTitle {
+  margin: 0 0 18px;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.cards,
+.routines ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+}
+
+.cards > li {
+  min-inline-size: 0;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "badge title title"
+    "description description description"
+    "action action chevron";
+  align-items: center;
+  align-content: start;
+  gap: 10px 17px;
+  block-size: 100%;
+  min-block-size: 176px;
+  padding: 21px 23px;
+  border: 1px solid var(--color-border);
+  border-radius: 15px;
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.card:hover {
+  border-color: var(--color-focus);
+}
+
+.cardBadge {
+  grid-area: badge;
+  display: grid;
+  place-items: center;
+  inline-size: 41px;
+  block-size: 41px;
+  border: 1px solid #A8A3A0;
+  border-radius: 12px;
+  background: var(--color-background);
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+}
+
+.cardTitle {
+  grid-area: title;
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.cardDescription {
+  grid-area: description;
+  color: var(--color-text-secondary);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.cardAction {
+  grid-area: action;
+  margin-block-start: 22px;
+  font-size: 0.875rem;
+}
+
+.chevron {
+  grid-area: chevron;
+  margin-block-start: 22px;
+  color: var(--color-primary);
+}
+
+.routines {
+  margin-block-start: 30px;
+}
+
+.routines .sectionTitle {
+  margin-block-end: 6px;
+  font-size: 1.125rem;
+}
+
+.routines ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+}
+
+.routines a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  text-underline-offset: 3px;
+}
+
+.feedback {
+  padding: 24px;
+  max-inline-size: 640px;
+  margin-inline: auto;
+}
+
+.feedback h1 {
+  font-family: var(--font-heading);
+}
+
+.mobileHeader,
+.bottomNavigation {
+  display: none;
+}
+
+.dashboard :is(a, button, summary):focus-visible,
+.feedback button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.sidebar :is(a, button):focus-visible {
+  outline-color: var(--color-background);
+}
+
+@media (max-width: 767px) {
+  .dashboard {
+    display: block;
+    padding-block-end: calc(100px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(24px, 6vh, 52px) 22px 0;
+  }
+
+  .mobileMenu {
+    position: relative;
+    flex: none;
+  }
+
+  .mobileMenu summary {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border: 1px solid var(--color-text);
+    border-radius: 9px;
+    background: var(--color-surface);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobileMenu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .menuPanel {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(100% + 9px);
+    inset-inline-end: 0;
+    inline-size: min(220px, 78vw);
+    padding: 14px;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background: var(--color-surface);
+    box-shadow: 0 6px 18px #1E1E1E1A;
+  }
+
+  .main {
+    padding: 28px 22px 18px;
+  }
+
+  .eyebrow {
+    margin-block-end: 10px;
+    font-size: 0.8125rem;
+  }
+
+  .title {
+    font-size: 2.125rem;
+  }
+
+  .intro {
+    margin-block-start: 3px;
+    max-inline-size: 34ch;
+    font-size: 0.9375rem;
+  }
+
+  .quickAccess {
+    margin-block-start: 18px;
+  }
+
+  .sectionTitle {
+    margin-block-end: 10px;
+    font-size: 1.1875rem;
+  }
+
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .card {
+    grid-template-areas:
+      "badge title chevron"
+      "badge description chevron";
+    align-content: center;
+    gap: 2px 12px;
+    min-block-size: 82px;
+    padding: 12px 13px;
+    border-radius: 13px;
+  }
+
+  .cardBadge {
+    inline-size: 39px;
+    block-size: 39px;
+    font-size: 1rem;
+  }
+
+  .cardTitle {
+    font-size: 1.125rem;
+  }
+
+  .cardDescription {
+    font-size: 0.8125rem;
+  }
+
+  .cardAction {
+    display: none;
+  }
+
+  .chevron {
+    inline-size: 14px;
+    margin: 0;
+  }
+
+  .routines {
+    margin-block-start: 22px;
+  }
+
+  .routines ul {
+    gap: 0 16px;
+    font-size: 0.875rem;
+  }
+
+  .bottomNavigation {
+    position: fixed;
+    z-index: 1;
+    inset-inline: 8px;
+    inset-block-end: calc(8px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    min-block-size: 72px;
+    padding: 5px;
+    border: 1px solid #A8A9B2;
+    border-radius: 16px;
+    background: var(--color-background);
+  }
+
+  .bottomNavigation a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-inline-size: 0;
+    min-block-size: 60px;
+    padding: 4px 1px;
+    border-radius: 10px;
+    font-size: clamp(0.6875rem, 2.9vw, 0.8125rem);
+    line-height: 1.2;
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .bottomNavigation a[aria-current],
+  .bottomNavigation a:hover {
+    background: var(--color-surface);
+  }
+
+  .navDot {
+    inline-size: 11px;
+    block-size: 11px;
+    border-radius: 50%;
+    background: var(--color-text);
+  }
+}
+
+/* Distinguish the current mobile tab without relying on background color alone. */
+@media (max-width: 767px) {
+  .bottomNavigation a[aria-current] {
+    outline: 2px solid var(--color-text);
+    outline-offset: -2px;
+    font-weight: 700;
+  }
+  .bottomNavigation a:focus-visible { outline-offset: 2px; }
+}

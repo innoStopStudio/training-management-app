@@ -1,0 +1,11 @@
+.actions {
+  display: grid;
+  gap: 16px;
+  margin-block-start: 32px;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-secondary-on-background);
+  font-size: 0.9375rem;
+}

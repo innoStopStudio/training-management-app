@@ -1,0 +1,24 @@
+.layout { max-inline-size: 820px; }
+.back { display: inline-block; margin-block-end: 18px; color: var(--color-focus); text-underline-offset: 3px; }
+.header { margin-block-end: 24px; }
+.title { margin: 0; font-family: var(--font-heading); font-size: clamp(1.9rem, 3vw, 2.55rem); line-height: 1.1; }
+.subtitle { margin-block: 10px 0; color: var(--color-text-secondary-on-background); line-height: 1.5; }
+.form { display: grid; gap: 18px; }
+.section { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px 20px; margin: 0; padding: 22px; min-inline-size: 0; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); }
+.section legend { padding-inline: 5px; font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; }
+.field { display: grid; min-inline-size: 0; gap: 7px; margin: 0; }
+.field label, .fieldLabel { font-size: .9375rem; }
+.field input, .field select, .select { inline-size: 100%; min-inline-size: 0; min-block-size: 44px; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-surface); color: var(--color-text); font: inherit; }
+.field input:focus-visible, .field select:focus-visible, .select:focus-visible, .button:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.button { min-block-size: 46px; padding: 11px 20px; border: 1px solid var(--color-primary); border-radius: 9px; background: var(--color-primary); color: var(--color-surface); font: inherit; font-weight: 600; cursor: pointer; }
+.button:hover { background: #303030; }
+.button:disabled { cursor: not-allowed; opacity: .55; }
+.summary { margin-block: 0 18px; padding: 18px 20px; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-surface); overflow-wrap: anywhere; line-height: 1.5; }
+.notice { margin: 0 0 15px; padding: 14px 17px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-surface); line-height: 1.5; }
+.error { border-color: #B42318; }
+.actionRow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+@media (max-width: 640px) {
+ .layout { inline-size: 100%; }
+ .section { grid-template-columns: minmax(0,1fr); padding: 16px; }
+ .actionRow .button { inline-size: 100%; }
+}

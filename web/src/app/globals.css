@@ -1,0 +1,101 @@
+:root {
+  --color-background: #ECE8E5;
+  --color-primary: #000000;
+  --color-text: #1E1E1E;
+  --color-text-secondary: #667085;
+  --color-surface: #FFFFFF;
+  --color-border: #C8C3C0;
+  --color-focus: #475467;
+  /* The original blue-gray stays on white surfaces; use the existing focus shade on cream. */
+  --color-text-secondary-on-background: var(--color-focus);
+
+  --font-body: var(--font-questrial), Arial, Helvetica, sans-serif;
+  --font-heading: var(--font-antonio), "Arial Narrow", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+}
+
+/* Mensajes de carga: idénticos en todas las rutas y tamaños. */
+.app-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-background);
+  color: var(--color-text-secondary);
+  text-align: center;
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+.app-loading > span {
+  max-width: 27rem;
+  padding: 16px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+/* Separación legible para textos corridos, conservando títulos compactos. */
+p, li, dd { line-height: 1.5; }
+/* Atajos: solo aparecen tras desplazarse suficiente. */
+.app-scroll-nav {
+  position: fixed;
+  z-index: 30;
+  inset-inline-end: 16px;
+  inset-block-end: calc(98px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.app-scroll-nav a,
+.app-scroll-nav button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 11px;
+  background: var(--color-text);
+  color: white;
+  text-decoration: none;
+  font: inherit;
+  box-shadow: 0 3px 14px #0002;
+  cursor: pointer;
+}
+.app-scroll-nav a:hover,
+.app-scroll-nav button:hover { background: #3b4657; }
+.app-scroll-nav :focus-visible { outline: 3px solid #6687bd; outline-offset: 3px; }
+@media (min-width: 768px) {
+  .app-scroll-nav { inset-block-end: 22px; }
+}
+
+/* Avoid animation when the user opts out of motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
